@@ -87,3 +87,4 @@ def doubling_time(rate_pct):
         steps+=1
     
     return steps
+

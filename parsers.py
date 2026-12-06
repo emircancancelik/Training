@@ -34,11 +34,6 @@ def parse_price(text):
     
 main()
 
-
-
-
-
-
 import statistics
 
 def main():
@@ -69,11 +64,10 @@ def summarize(returns):
 main()
 
 
-
-
 import random 
 
 def main():
+
     try:
         simulate_price_path(100, -5, 42)
     except ValueError as error:
@@ -82,8 +76,8 @@ def main():
     path_a = simulate_price_path(100, 10, 42)
     path_b = simulate_price_path(100, 10, 42)
     print(path_a == path_b)
-
     print(simulate_price_path(100, 0, 42))
+
 def simulate_price_path(start, steps, seed):
     random.seed(seed)
     if steps < 0:
@@ -95,6 +89,7 @@ def simulate_price_path(start, steps, seed):
     return price
 
 
-
-
 main()
+
+
+
