@@ -1,12 +1,3 @@
-
-for item in ["10","abc","3.5"]:
-    try:
-        print(float(item))
-    except ValueError:
-        print("hata:",item)
-
-
-
 def main():
     print(parse_price("$1,234.50"))
     print(parse_price("42"))
@@ -32,7 +23,7 @@ def parse_price(text):
         raise ValueError("price must be positive")
     return price   
     
-main()
+
 
 import statistics
 
@@ -61,7 +52,6 @@ def summarize(returns):
     return {"mean": mean, "median": median, "stdev":stdev }
 
 
-main()
 
 
 import random 
@@ -69,27 +59,24 @@ import random
 def main():
 
     try:
-        simulate_price_path(100, -5, 42)
+        simulate_price_path(100, -5, 42, 0.05)
     except ValueError as error:
         print("hata:", error)
 
-    path_a = simulate_price_path(100, 10, 42)
-    path_b = simulate_price_path(100, 10, 42)
-    print(path_a == path_b)
-    print(simulate_price_path(100, 0, 42))
+    print(simulate_price_path(100, 3, 0, 0.05))
 
-def simulate_price_path(start, steps, seed):
+
+
+def simulate_price_path(start, steps, seed, step_size=0.01):
+    determine = 1
     random.seed(seed)
     if steps < 0:
         raise ValueError("negative number")
-    price = [start]
+    price_path = [start]
     for _ in range(steps):
-        a = random.choice([1.01,0.99])
-        price.append(price[-1]*a)
-    return price
+        step_multiplier = random.choice([determine + (determine*step_size), determine - (determine*step_size)])
+        price_path.append(price_path[-1]*step_multiplier)
+    return price_path
 
-
-main()
-
-
-
+if __name__ == "__main__":
+    main()
